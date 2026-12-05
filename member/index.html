@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>同盟内情報 | WOS GUIDE</title>
+<style>
+:root{color-scheme:dark;--bg:#0b151f;--panel:#122838;--line:#416b80;--ink:#edf5fa;--muted:#a5bcca;--ice:#a5e1f0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",Meiryo,sans-serif;line-height:1.65}a{color:var(--ice);text-decoration:none}header{border-bottom:1px solid #294554;background:#0d1925}header .wrap{display:flex;align-items:center;gap:15px;padding:20px 18px}.logo{display:grid;place-items:center;width:48px;height:48px;flex:none;border:1px solid #5894a9;border-radius:12px;background:#193646;color:var(--ice);font-size:31px}.brand{font-size:19px;font-weight:800;letter-spacing:3px}.sub{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}.wrap{max-width:850px;margin:auto;padding:0 20px}main.wrap{padding-top:32px;padding-bottom:48px}.eyebrow{color:var(--ice);letter-spacing:3px;font-weight:700;font-size:12px}h1{margin:4px 0 20px;font-size:28px}h2{margin:12px 0;font-size:22px}p{color:var(--muted)}.card{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:28px 20px}.auth{text-align:center;max-width:450px;margin:0 auto}.lock{display:grid;place-items:center;margin:0 auto;width:64px;height:64px;border-radius:16px;background:#1b394a;color:var(--ice)}.lock svg{width:35px;height:35px}label{display:block;color:var(--muted);font-size:14px;margin:23px 0 8px}input{display:block;margin:auto;width:180px;max-width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0b1c28;color:var(--ink);font-size:28px;text-align:center;letter-spacing:12px;text-indent:12px}input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset:4px}button{font:inherit;cursor:pointer;border:0;border-radius:10px;font-weight:700;padding:13px 16px}.primary{background:var(--ice);color:#0b151f;width:100%;margin-top:12px}.secondary{background:#152b3b;border:1px solid var(--line);color:var(--ice)}.error{color:#ffb0a8;font-size:14px;min-height:24px;margin:8px 0 0}.back{display:inline-block;margin-top:24px;font-size:14px}.headrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.empty{padding:24px 16px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.notice{font-size:12px;color:var(--muted);margin-top:20px}footer{border-top:1px solid #294554;padding:24px 0;color:var(--muted);font-size:12px}footer strong{color:var(--ink);letter-spacing:2px}[hidden]{display:none!important}.tool-link{display:block;padding:16px;border:1px solid var(--line);border-radius:10px;color:var(--ink);margin:10px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../index.html" aria-label="ホームに戻る">❄</a><a href="../index.html" class="brand">WOS GUIDE<span class="sub">KAMEIL / FAN SITE</span></a></div></header>
+<main class="wrap">
+<div class="eyebrow">03 / SPECIAL SITE</div><h1>同盟内情報</h1>
+<section id="auth" class="card auth">
+<div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>
+<h2>同盟メンバー限定</h2><p>カメールが現在加入している同盟情報になります。<br>閲覧するには3桁のパスワードを入力してください。</p>
+<form id="login"><label for="pin">パスワード（数字3桁）</label><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" autocomplete="off" required aria-describedby="error"><p id="error" class="error" role="alert"></p><button class="primary" type="submit">認証する</button></form>
+</section>
+<section id="members" class="card" hidden>
+<div class="headrow"><span class="eyebrow">ALLIANCE MEMBERS</span><button id="logout" class="secondary" type="button">ログアウト</button></div>
+<h2>同盟内情報一覧</h2><p>カメールが現在加入している同盟情報になります。</p>
+<div id="materials">
+<!-- 同盟資料へのリンクはここに追加してください。公開リポジトリに秘密情報を置かないでください。 -->
+<div class="empty">現在、掲載資料を準備中です。</div>
+</div>
+</section>
+<a class="back" href="../index.html#special">‹ ホームに戻る</a>
+<p class="notice">※ このページは簡易パスワード認証を使用しています。</p>
+</main><footer><div class="wrap"><strong>WOS GUIDE / KAMEIL</strong><p>ホワイトアウトサバイバルの非公式ファンサイトです。ゲーム運営元とは関係ありません。</p></div></footer>
+<script>
+'use strict';
+// 簡易ロック専用。ソースや直接URLからの閲覧を防ぐものではありません。
+const PASSWORD = '643';
+const KEY = 'wos_alliance_gate_v1';
+const PERIOD = 24 * 60 * 60 * 1000;
+const auth = document.getElementById('auth');
+const members = document.getElementById('members');
+const pin = document.getElementById('pin');
+const error = document.getElementById('error');
+let expires = 0;
+let timer;
+function readExpiry(){try{return Number(localStorage.getItem(KEY))||0;}catch(e){return 0;}}
+function saveExpiry(value){try{if(value){localStorage.setItem(KEY,String(value));}else{localStorage.removeItem(KEY);}}catch(e){}}
+function show(){clearTimeout(timer);const remaining=expires-Date.now();const allowed=remaining>0;auth.hidden=allowed;members.hidden=!allowed;if(allowed){timer=setTimeout(check,remaining);}else{expires=0;pin.value='';}}
+function check(){if(expires<=Date.now()){expires=0;saveExpiry(0);}show();}
+pin.addEventListener('input',()=>{pin.value=pin.value.replace(/[^0-9]/g,'').slice(0,3);error.textContent='';});
+document.getElementById('login').addEventListener('submit',e=>{e.preventDefault();if(pin.value!==PASSWORD){error.textContent='パスワードが違います。もう一度入力してください。';pin.value='';pin.focus();return;}expires=Date.now()+PERIOD;saveExpiry(expires);pin.value='';error.textContent='';show();document.getElementById('logout').focus();});
+document.getElementById('logout').addEventListener('click',()=>{expires=0;saveExpiry(0);error.textContent='';show();pin.focus();});
+window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){expires=readExpiry();check();}});
+window.addEventListener('pageshow',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+expires=readExpiry();check();
+</script>
+</body>
+</html>
